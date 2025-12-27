@@ -1,6 +1,7 @@
 package com.back.boundedContext.market.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.shared.market.dto.OrderItemDto;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -34,5 +35,22 @@ public class OrderItem extends BaseIdAndTime {
         this.productName = productName;
         this.price = price;
         this.salePrice = salePrice;
+    }
+
+    public OrderItemDto toDto() {
+        return new OrderItemDto(
+                this.getId(),
+                this.getCreateDate(),
+                this.getModifyDate(),
+                this.getOrder().getId(),
+                this.getOrder().getBuyer().getId(),
+                this.getOrder().getBuyer().getNickname(),
+                this.getProduct().getSeller().getId(),
+                this.getProduct().getSeller().getUsername(),
+                this.getProduct().getId(),
+                this.productName,
+                this.price,
+                this.salePrice
+        );
     }
 }
